@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Практическое задание Neoflex: JavaScript, слайдер, форма, поиск, курсы валют и кнопка наверх." />
+    <title>Neoflex — JavaScript Task 02</title>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="На главную">neo<span>flex</span><i></i></a>
+        <nav aria-label="Основная навигация">
+          <a href="#slider">Слайдер</a>
+          <a href="#form">Форма</a>
+          <a href="#search">Поиск</a>
+          <a href="#currency">Валюты</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <section class="hero">
+        <p class="eyebrow">Практическое задание 02</p>
+        <h1>JavaScript <span>на практике</span></h1>
+        <p>Пять небольших интерактивных компонентов на HTML, SCSS и JavaScript.</p>
+      </section>
+
+      <section class="panel" id="slider" aria-labelledby="slider-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / Gallery</p><h2 id="slider-title">Слайдер изображений</h2></div>
+          <span class="section-number">01</span>
+        </div>
+        <p class="section-description">Изображения загружаются с JSONPlaceholder. Используйте стрелки или свайп на телефоне.</p>
+        <div class="slider-shell">
+          <div class="slider-status" id="slider-status" role="status" aria-live="polite">Загрузка изображений…</div>
+          <div class="slider-viewport" id="slider-viewport" tabindex="0" aria-label="Галерея изображений">
+            <div class="slider-track" id="slider-track"></div>
+          </div>
+          <div class="slider-controls">
+            <button class="icon-button" id="slider-prev" type="button" aria-label="Предыдущее изображение" disabled>←</button>
+            <span class="slider-counter" id="slider-counter">— / —</span>
+            <button class="icon-button" id="slider-next" type="button" aria-label="Следующее изображение" disabled>→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="form" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / Validation</p><h2 id="form-title">Проверка логина и пароля</h2></div>
+          <span class="section-number">02</span>
+        </div>
+        <p class="section-description">Заполните поля. Форма проверяет имя и показывает сложность пароля в реальном времени.</p>
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="field">
+            <label for="full-name">ФИО <span aria-hidden="true">*</span></label>
+            <input id="full-name" name="fullName" type="text" placeholder="Например, Иван Иванов" autocomplete="name" required aria-describedby="name-hint name-error" />
+            <small class="field-hint" id="name-hint">Используйте только буквы, пробел и дефис.</small>
+            <small class="field-error" id="name-error"></small>
+          </div>
+          <div class="field">
+            <label for="password">Пароль <span aria-hidden="true">*</span></label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" placeholder="Введите пароль" autocomplete="new-password" required aria-describedby="password-hint password-error" />
+              <button class="password-toggle" id="password-toggle" type="button" aria-label="Показать пароль">Показать</button>
+            </div>
+            <div class="strength" aria-live="polite">
+              <div class="strength-bar"><span id="strength-fill"></span></div>
+              <span id="strength-label">Введите пароль</span>
+            </div>
+            <ul class="requirements" id="password-hint">
+              <li data-rule="length">Не менее 8 символов</li>
+              <li data-rule="number">Хотя бы одна цифра</li>
+              <li data-rule="special">Специальный символ (например, !@#$%)</li>
+              <li data-rule="case">Строчные и заглавные буквы</li>
+            </ul>
+            <small class="field-error" id="password-error"></small>
+          </div>
+          <button class="button button-primary" type="submit">Продолжить <span>→</span></button>
+          <p class="form-result" id="form-result" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel" id="search" aria-labelledby="search-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / Find</p><h2 id="search-title">Поиск и фильтрация</h2></div>
+          <span class="section-number">03</span>
+        </div>
+        <p class="section-description">Введите имя или часть названия — список отфильтруется автоматически.</p>
+        <label class="search-box" for="list-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="list-search" type="search" placeholder="Поиск по списку…" autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="list-meta"><span id="list-count">10 элементов</span><button class="text-button" id="clear-search" type="button">Сбросить</button></div>
+        <ul class="filter-list" id="filter-list" aria-live="polite"></ul>
+        <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
+      </section>
+
+      <section class="panel currency-panel" id="currency" aria-labelledby="currency-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 / Exchange</p><h2 id="currency-title">Курсы валют</h2></div>
+          <span class="section-number">04</span>
+        </div>
+        <div class="currency-topline">
+          <p class="section-description">Стоимость 1 единицы валюты в российских рублях.</p>
+          <span class="refresh-indicator"><i></i> Обновление каждые 15 минут</span>
+        </div>
+        <div class="currency-grid" id="currency-grid">
+          <article class="currency-card currency-loading">Загружаем курсы…</article>
+        </div>
+        <div class="currency-footer">
+          <span id="currency-updated">Курсы ещё не загружены</span>
+          <button class="button button-secondary" id="currency-refresh" type="button">Обновить курсы ↻</button>
+        </div>
+        <p class="api-note" id="currency-note">Для получения актуальных значений добавьте RapidAPI-ключ в файл <code>src/js/config.js</code>. Без ключа отображаются понятные статусы, а не фиктивные курсы.</p>
+      </section>
+
+      <footer class="site-footer">
+        <a class="brand brand-small" href="#top">neo<span>flex</span><i></i></a>
+        <span>JavaScript Task 02 · HTML / SCSS / Axios</span>
+        <a href="#top">Наверх ↑</a>
+      </footer>
+    </main>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх" title="Наверх">↑</button>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
